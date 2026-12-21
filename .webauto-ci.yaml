@@ -7,8 +7,8 @@ artifacts:
 
 simulations:
   - name: localization
-   type: localization
-   simulator:
+    type: localization
+    simulator:
       deployment:
         type: container
         artifact: main

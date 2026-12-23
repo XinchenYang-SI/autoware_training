@@ -120,6 +120,7 @@ simulations:
         type: gpu1/amd64/large
       parameters:
         centerpoint_model_path: "/opt/autoware/mlmodels/centerpoint_tiny2_yang"
+        play_delay: "180.0"
 
 release:
   components:

@@ -32,6 +32,15 @@ mkdir -p src
 vcs import src --recursive < $WEBAUTO_CI_SOURCE_PATH/repositories/autoware.repos
 vcs import src --recursive < $WEBAUTO_CI_SOURCE_PATH/repositories/simulator.repos
 
+# Add NVIDIA T4 (sm_75) support for CenterPoint
+centerpoint_cmake="src/universe/autoware_universe/perception/autoware_lidar_centerpoint/CMakeLists.txt"
+
+if ! grep -Fq 'arch=compute_75,code=sm_75' "$centerpoint_cmake"; then
+    sed -i '/list(APPEND CUDA_NVCC_FLAGS "-gencode arch=compute_86,code=sm_86")/i\  list(APPEND CUDA_NVCC_FLAGS "-gencode arch=compute_75,code=sm_75")' "$centerpoint_cmake"
+fi
+
+grep -nF 'arch=compute_75,code=sm_75' "$centerpoint_cmake"
+
 # shellcheck disable=SC2012
 ROS_DISTRO=$(ls -1 /opt/ros | head -1)
 # shellcheck disable=SC1090
